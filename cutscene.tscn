@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://c6v6gp1ykgimy"]
+
+[ext_resource type="Script" uid="uid://cm05f8end7h70" path="res://cutscene.gd" id="1_8vcau"]
+[ext_resource type="Texture2D" uid="uid://lv2qcyh7q644" path="res://assets/soundguy.png" id="1_ye7fo"]
+[ext_resource type="Shader" uid="uid://b4xg7dxg56nwh" path="res://main.gdshader" id="2_ix241"]
+[ext_resource type="Script" uid="uid://36jyq4o2m8ac" path="res://cutpath.gd" id="4_u4yv4"]
+[ext_resource type="LabelSettings" uid="uid://hhx71tyiwesq" path="res://new_label_settings.tres" id="5_p30sb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ix241"]
+atlas = ExtResource("1_ye7fo")
+region = Rect2(0, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vcau"]
+atlas = ExtResource("1_ye7fo")
+region = Rect2(192, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bl24s"]
+atlas = ExtResource("1_ye7fo")
+region = Rect2(384, 0, 192, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4yv4"]
+atlas = ExtResource("1_ye7fo")
+region = Rect2(576, 0, 192, 108)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b3gwa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ix241")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vcau")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bl24s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4yv4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8vcau"]
+shader = ExtResource("2_ix241")
+shader_parameter/curvature = 0.0
+shader_parameter/scanline_strength = 0.08
+shader_parameter/scanline_count = 600.0
+shader_parameter/scanline_speed = 0.0
+shader_parameter/mask_strength = 0.0
+shader_parameter/mask_size = 3.0
+shader_parameter/chroma_offset = 1.6
+shader_parameter/vignette_strength = 0.0
+shader_parameter/brightness = 1.0
+shader_parameter/flicker = 0.0
+shader_parameter/noise_amount = 0.03
+shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Curve2D" id="Curve2D_53jq0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 31, 915, 0, 0, 0, 0, 31, -249, 0, 0, 0, 0, 28, -740)
+}
+point_count = 3
+
+[node name="cutscene" type="Node2D" unique_id=365577334]
+script = ExtResource("1_8vcau")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1119906107]
+position = Vector2(584.1112, 328.00003)
+scale = Vector2(6.0740747, 6.0740747)
+sprite_frames = SubResource("SpriteFrames_b3gwa")
+autoplay = "default"
+frame_progress = 0.268893
+
+[node name="crt" type="CanvasLayer" parent="." unique_id=103387166]
+
+[node name="ColorRect" type="ColorRect" parent="crt" unique_id=1022316690]
+material = SubResource("ShaderMaterial_8vcau")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1770818968]
+position = Vector2(73, 281)
+curve = SubResource("Curve2D_53jq0")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1031343478]
+position = Vector2(31, 915)
+rotation = -1.5707964
+script = ExtResource("4_u4yv4")
+
+[node name="credits" type="Label" parent="Path2D/PathFollow2D" unique_id=2074032520]
+offset_right = 422.0
+offset_bottom = 857.0
+rotation = 1.5707964
+text = "a game by;
+specwastaken
+
+
+
+
+
+
+
+
+
+
+
+soundtrack;
+monume
+
+asset credits;
+specwastaken,
+GandalfHardcore,
+Ansimuz"
+label_settings = ExtResource("5_p30sb")

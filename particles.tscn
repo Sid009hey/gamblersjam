@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bga5iqfw1sx5n"]
+
+[ext_resource type="Texture2D" uid="uid://csg14d7g5ubc" path="res://note.png" id="1_xnif8"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_dwqgu"]
+diffuse_texture = ExtResource("1_xnif8")
+
+[node name="particles" type="Node2D" unique_id=1780380510]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1603744627]
+modulate = Color(0, 0.6223319, 0.15732753, 1)
+amount = 14
+texture = SubResource("CanvasTexture_dwqgu")
+speed_scale = 0.37
+orbit_velocity_min = -3.0
+orbit_velocity_max = 1.0
+linear_accel_min = 2.0
+linear_accel_max = 4.0
+scale_amount_min = 0.0
+scale_amount_max = 2.0
